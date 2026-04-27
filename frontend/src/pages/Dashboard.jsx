@@ -1,12 +1,20 @@
 import { Link } from "react-router-dom";
+import { ArrowRight, Shirt, Sparkles } from "lucide-react";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 
 function StatCard({ title, value, subtitle }) {
   return (
-    <div className="rounded-xl border border-white/10 bg-[#1a1a1a] p-4">
-      <p className="text-xs uppercase tracking-wide text-gray-400">{title}</p>
-      <p className="mt-2 text-2xl font-semibold text-white">{value}</p>
-      {subtitle ? <p className="mt-1 text-sm text-gray-400">{subtitle}</p> : null}
-    </div>
+    <Card className="border-border/80 bg-card/80">
+      <CardHeader className="pb-2">
+        <CardDescription className="text-[11px] tracking-[0.16em] uppercase">
+          {title}
+        </CardDescription>
+        <CardTitle className="text-2xl">{value}</CardTitle>
+      </CardHeader>
+      {subtitle ? <CardContent className="pt-0 text-sm text-muted-foreground">{subtitle}</CardContent> : null}
+    </Card>
   );
 }
 
@@ -14,10 +22,10 @@ function DashboardPage({ data }) {
   const hasLastOutfit = Boolean(data.lastOutfit);
 
   return (
-    <section className="space-y-6">
+    <section className="flex flex-col gap-6">
       <header>
-        <h2 className="text-lg font-semibold text-white">Dashboard</h2>
-        <p className="text-sm text-gray-400">
+        <h2 className="text-2xl text-foreground">Dashboard</h2>
+        <p className="text-sm text-muted-foreground">
           Vista rápida de tu closet y recomendaciones recientes.
         </p>
       </header>
@@ -39,35 +47,45 @@ function DashboardPage({ data }) {
         />
       </div>
 
-      <div className="rounded-xl border border-white/10 bg-[#1a1a1a] p-4">
-        <h3 className="text-sm font-semibold text-white">Accesos rápidos</h3>
-        <div className="mt-3 flex flex-wrap gap-2">
-          <Link
-            to="/closet"
-            className="rounded-lg border border-white/10 bg-[#111111] px-3 py-2 text-sm text-gray-200 transition hover:border-white/30"
-          >
-            Ir a Mi Closet
-          </Link>
-          <Link
-            to="/outfit"
-            className="rounded-lg border border-white/10 bg-[#111111] px-3 py-2 text-sm text-gray-200 transition hover:border-white/30"
-          >
-            Ir a Generar Outfit
-          </Link>
-          <Link
-            to="/style"
-            className="rounded-lg border border-white/10 bg-[#111111] px-3 py-2 text-sm text-gray-200 transition hover:border-white/30"
-          >
-            Ir a Mi Estilo
-          </Link>
-        </div>
-      </div>
+      <Card className="border-border/80 bg-card/80">
+        <CardHeader>
+          <CardTitle className="text-base">Accesos rapidos</CardTitle>
+          <CardDescription>Movete entre secciones clave en un click.</CardDescription>
+        </CardHeader>
+        <CardContent className="flex flex-wrap gap-2">
+          <Button asChild variant="secondary">
+            <Link to="/closet">
+              <Shirt data-icon="inline-start" />
+              Ir a Mi Closet
+            </Link>
+          </Button>
+          <Button asChild>
+            <Link to="/outfit">
+              <Sparkles data-icon="inline-start" />
+              Ir a Generar Outfit
+            </Link>
+          </Button>
+          <Button asChild variant="outline">
+            <Link to="/style">
+              Mi Estilo
+              <ArrowRight data-icon="inline-end" />
+            </Link>
+          </Button>
+        </CardContent>
+      </Card>
 
       {hasLastOutfit ? (
-        <div className="rounded-xl border border-white/10 bg-[#1a1a1a] p-4">
-          <h3 className="mb-2 text-sm font-semibold text-white">Última explicación</h3>
-          <p className="text-sm text-gray-300">{data.lastOutfit.explanation}</p>
-        </div>
+        <Card className="border-border/80 bg-card/80">
+          <CardHeader className="pb-2">
+            <CardTitle className="text-base">Ultima explicacion</CardTitle>
+            <Badge variant="secondary" className="w-fit">
+              Outfit reciente
+            </Badge>
+          </CardHeader>
+          <CardContent>
+            <p className="text-sm text-muted-foreground">{data.lastOutfit.explanation}</p>
+          </CardContent>
+        </Card>
       ) : null}
     </section>
   );

@@ -2,20 +2,82 @@
 @tailwind components;
 @tailwind utilities;
 
-* {
-  box-sizing: border-box;
+:root {
+  --background: 240 5% 8%;
+  --foreground: 240 11% 98%;
+  --card: 240 7% 12%;
+  --card-foreground: 240 11% 98%;
+  --popover: 240 7% 12%;
+  --popover-foreground: 240 11% 98%;
+  --primary: 250 100% 69%;
+  --primary-foreground: 240 11% 98%;
+  --secondary: 240 6% 16%;
+  --secondary-foreground: 240 8% 91%;
+  --muted: 240 6% 16%;
+  --muted-foreground: 240 6% 76%;
+  --accent: 248 34% 20%;
+  --accent-foreground: 240 11% 98%;
+  --destructive: 359 80% 58%;
+  --destructive-foreground: 240 11% 98%;
+  --border: 240 7% 18%;
+  --input: 240 7% 18%;
+  --ring: 250 100% 69%;
+  --radius: 1rem;
+  --font-display: "Canela", "Cormorant Garamond", Georgia, serif;
+  --font-ui: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 
-body {
-  font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  margin: 0;
-  background-color: #0a0a0a;
-  color: #f4f4f5;
+.dark {
+  --background: 240 5% 8%;
+  --foreground: 240 11% 98%;
+  --card: 240 7% 12%;
+  --card-foreground: 240 11% 98%;
+  --popover: 240 7% 12%;
+  --popover-foreground: 240 11% 98%;
+  --primary: 250 100% 69%;
+  --primary-foreground: 240 11% 98%;
+  --secondary: 240 6% 16%;
+  --secondary-foreground: 240 8% 91%;
+  --muted: 240 6% 16%;
+  --muted-foreground: 240 6% 76%;
+  --accent: 248 34% 20%;
+  --accent-foreground: 240 11% 98%;
+  --destructive: 359 80% 58%;
+  --destructive-foreground: 240 11% 98%;
+  --border: 240 7% 18%;
+  --input: 240 7% 18%;
+  --ring: 250 100% 69%;
 }
 
-button,
-a,
-input,
-textarea {
-  transition: all 0.2s ease;
+@layer base {
+  * {
+    @apply border-border;
+    box-sizing: border-box;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    margin: 0;
+    min-height: 100vh;
+    font-family: var(--font-ui);
+    background-image:
+      radial-gradient(circle at 15% 20%, hsl(var(--primary) / 0.13), transparent 33%),
+      radial-gradient(circle at 85% 12%, hsl(var(--primary) / 0.1), transparent 27%),
+      radial-gradient(circle at 50% 100%, hsl(var(--primary) / 0.09), transparent 35%);
+    background-attachment: fixed;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    letter-spacing: 0.01em;
+  }
+
+  button,
+  a,
+  input,
+  textarea {
+    transition: all 0.2s ease;
+  }
 }

@@ -1,5 +1,9 @@
 import { useRef, useState } from "react";
+import { CloudUpload, ImagePlus } from "lucide-react";
 import { deleteClothing, updateClothingWarmth, uploadClothing } from "../api";
+import { Alert, AlertDescription } from "@/components/ui/alert";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import ClothingCard from "../components/ClothingCard";
 import LoadingSpinner from "../components/LoadingSpinner";
 
@@ -44,15 +48,15 @@ function ClosetPage({ clothes, onClothesRefresh }) {
   };
 
   return (
-    <section className="space-y-5">
+    <section className="flex flex-col gap-5">
       <header>
-        <h2 className="text-lg font-semibold text-white">Mi Closet</h2>
-        <p className="text-sm text-gray-400">
+        <h2 className="text-2xl">Mi Closet</h2>
+        <p className="text-sm text-muted-foreground">
           Subí prendas y dejá que la IA las clasifique automáticamente.
         </p>
       </header>
 
-      <div
+      <Card
         onDragOver={(event) => {
           event.preventDefault();
           setIsDragging(true);
@@ -64,36 +68,32 @@ function ClosetPage({ clothes, onClothesRefresh }) {
           const droppedFile = event.dataTransfer.files?.[0];
           handleFile(droppedFile);
         }}
-        className={`rounded-2xl border border-dashed p-6 text-center transition ${
-          isDragging
-            ? "border-white bg-white/5"
-            : "border-white/20 bg-[#161616]"
-        }`}
+        className={`border-dashed ${isDragging ? "border-primary/80 bg-primary/10" : "border-border/70 bg-card/70"}`}
       >
-        <p className="text-sm text-gray-300">
-          Arrastrá y soltá una imagen acá o elegila manualmente.
-        </p>
-        <button
-          type="button"
-          className="mt-4 rounded-lg bg-white px-4 py-2 text-sm font-medium text-black transition hover:bg-gray-200"
-          onClick={() => fileInputRef.current?.click()}
-          disabled={isUploading}
-        >
-          Subir prenda
-        </button>
-        <input
-          ref={fileInputRef}
-          type="file"
-          className="hidden"
-          accept="image/*"
-          onChange={(event) => handleFile(event.target.files?.[0])}
-        />
-      </div>
+        <CardHeader className="items-center text-center">
+          <CloudUpload className="size-7 text-primary" />
+          <CardTitle className="text-lg">Subi una nueva prenda</CardTitle>
+          <CardDescription>Arrastrá y soltá una imagen o elegila manualmente.</CardDescription>
+        </CardHeader>
+        <CardContent className="flex justify-center">
+          <Button type="button" onClick={() => fileInputRef.current?.click()} disabled={isUploading}>
+            <ImagePlus data-icon="inline-start" />
+            Subir prenda
+          </Button>
+          <input
+            ref={fileInputRef}
+            type="file"
+            className="hidden"
+            accept="image/*"
+            onChange={(event) => handleFile(event.target.files?.[0])}
+          />
+        </CardContent>
+      </Card>
 
       {error ? (
-        <p className="rounded-lg border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-200">
-          {error}
-        </p>
+        <Alert variant="destructive">
+          <AlertDescription>{error}</AlertDescription>
+        </Alert>
       ) : null}
 
       {isUploading ? (
@@ -112,9 +112,11 @@ function ClosetPage({ clothes, onClothesRefresh }) {
       )}
 
       {!isUploading && clothes.length === 0 ? (
-        <p className="rounded-xl border border-white/10 bg-[#161616] px-4 py-6 text-center text-sm text-gray-400">
-          Todavía no hay prendas. Subí una imagen para empezar.
-        </p>
+        <Card className="border-dashed bg-card/60">
+          <CardContent className="py-8 text-center text-sm text-muted-foreground">
+            Todavía no hay prendas. Subí una imagen para empezar.
+          </CardContent>
+        </Card>
       ) : null}
     </section>
   );

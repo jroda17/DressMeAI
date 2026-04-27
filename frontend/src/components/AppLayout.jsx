@@ -1,4 +1,8 @@
 import { NavLink } from "react-router-dom";
+import { Sparkles } from "lucide-react";
+import { cn } from "@/lib/utils";
+import { buttonVariants } from "@/components/ui/button";
+import { Separator } from "@/components/ui/separator";
 import LoadingSpinner from "./LoadingSpinner";
 
 const tabs = [
@@ -10,17 +14,27 @@ const tabs = [
 
 function AppLayout({ children, loading }) {
   return (
-    <div className="min-h-screen bg-[#0a0a0a] text-gray-100">
-      <div className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-4 py-6 md:px-6">
-        <header className="rounded-2xl border border-white/10 bg-[#141414] p-4">
-          <div className="mb-4 flex items-center justify-between">
-            <h1 className="text-xl font-semibold tracking-tight text-white md:text-2xl">
-              DressMeAI
-            </h1>
-            <span className="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs text-gray-300">
+    <div className="min-h-screen text-foreground">
+      <div className="container flex flex-col gap-6 py-6">
+        <header className="rounded-2xl border bg-card/90 p-4 shadow-lg shadow-primary/5 backdrop-blur-sm">
+          <div className="flex items-start justify-between gap-3">
+            <div className="flex items-center gap-3">
+              <span className="inline-flex size-10 items-center justify-center rounded-full bg-primary/20 text-primary">
+                <Sparkles className="size-5" />
+              </span>
+              <div className="flex flex-col">
+                <h1 className="text-3xl text-card-foreground">DressMeAI</h1>
+                <p className="text-xs tracking-[0.18em] text-muted-foreground uppercase">
+                  AI styled. You, perfected.
+                </p>
+              </div>
+            </div>
+            <span className="rounded-full border bg-background/60 px-3 py-1 text-xs text-muted-foreground">
               Dark Mode
             </span>
           </div>
+
+          <Separator className="my-4" />
 
           <nav className="grid grid-cols-2 gap-2 md:flex md:flex-wrap">
             {tabs.map((tab) => (
@@ -28,11 +42,13 @@ function AppLayout({ children, loading }) {
                 key={tab.to}
                 to={tab.to}
                 className={({ isActive }) =>
-                  `rounded-lg px-3 py-2 text-center text-sm font-medium transition ${
+                  cn(
+                    buttonVariants({ variant: "ghost" }),
+                    "justify-center rounded-xl border text-center",
                     isActive
-                      ? "bg-white text-black"
-                      : "bg-[#1a1a1a] text-gray-300 hover:bg-[#242424]"
-                  }`
+                      ? "border-primary/40 bg-primary/15 text-primary hover:bg-primary/20"
+                      : "border-border text-muted-foreground hover:bg-muted/80 hover:text-foreground",
+                  )
                 }
               >
                 {tab.label}
@@ -41,7 +57,7 @@ function AppLayout({ children, loading }) {
           </nav>
         </header>
 
-        <main className="rounded-2xl border border-white/10 bg-[#111111] p-4 md:p-6">
+        <main className="rounded-2xl border bg-card/85 p-4 shadow-xl shadow-primary/5 backdrop-blur-sm md:p-6">
           {loading ? <LoadingSpinner text="Cargando información..." /> : children}
         </main>
       </div>

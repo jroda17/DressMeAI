@@ -1,4 +1,21 @@
 import { getImageUrl } from "../api";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import {
+  Select,
+  SelectContent,
+  SelectGroup,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 
 const WARMTH_OPTIONS = [
   { value: "liviana", label: "Liviana" },
@@ -8,67 +25,66 @@ const WARMTH_OPTIONS = [
 
 function ClothingCard({ item, onDelete, onWarmthChange, compact = false }) {
   return (
-    <article className="flex flex-col overflow-hidden rounded-xl border border-white/10 bg-[#1a1a1a] transition hover:border-white/25">
+    <Card className="flex flex-col overflow-hidden border-border/80 bg-card/85 transition hover:border-primary/40">
       <img
         src={getImageUrl(item.filename)}
         alt={item.description || item.type}
         className={`w-full object-cover ${compact ? "h-32" : "h-44"}`}
       />
 
-      <div className="flex flex-1 flex-col gap-3 p-3">
-        <div>
-          <p className="text-sm font-semibold capitalize text-white">
-            {item.type} · {item.color}
-          </p>
-          <p className="mt-1 text-xs text-gray-300">
-            Peso térmico:{" "}
-            <span className="font-medium capitalize text-gray-100">
-              {item.warmth || "media"}
-            </span>
-          </p>
-          <p className="mt-1 text-xs text-gray-400">{item.description}</p>
-        </div>
+      <CardHeader className="pb-2">
+        <CardTitle className="text-base capitalize">
+          {item.type} · {item.color}
+        </CardTitle>
+        <CardDescription>
+          Peso térmico:{" "}
+          <span className="font-medium capitalize text-foreground">
+            {item.warmth || "media"}
+          </span>
+        </CardDescription>
+        <CardDescription>{item.description}</CardDescription>
+      </CardHeader>
 
+      <CardContent className="flex flex-1 flex-col gap-3">
         <div className="flex flex-wrap gap-1">
           {(item.style_tags || []).map((tag) => (
-            <span
-              key={`${item.id}-${tag}`}
-              className="rounded-full border border-white/10 bg-black/40 px-2 py-1 text-[11px] text-gray-300"
-            >
+            <Badge key={`${item.id}-${tag}`} variant="secondary" className="capitalize">
               {tag}
-            </span>
+            </Badge>
           ))}
         </div>
 
         {onDelete ? (
-          <div className="mt-auto space-y-2">
+          <div className="mt-auto flex flex-col gap-2">
             {onWarmthChange && !compact ? (
-              <label className="block text-xs text-gray-300">
+              <label className="flex flex-col gap-1 text-xs text-muted-foreground">
                 Ajustar peso térmico
-                <select
+                <Select
                   value={item.warmth || "media"}
-                  onChange={(event) => onWarmthChange(item.id, event.target.value)}
-                  className="mt-1 w-full rounded-lg border border-white/15 bg-[#101010] px-2 py-2 text-xs text-white outline-none transition focus:border-white/35"
+                  onValueChange={(value) => onWarmthChange(item.id, value)}
                 >
-                  {WARMTH_OPTIONS.map((option) => (
-                    <option key={option.value} value={option.value}>
-                      {option.label}
-                    </option>
-                  ))}
-                </select>
+                  <SelectTrigger className="w-full">
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectGroup>
+                      {WARMTH_OPTIONS.map((option) => (
+                      <SelectItem key={option.value} value={option.value}>
+                        {option.label}
+                      </SelectItem>
+                      ))}
+                    </SelectGroup>
+                  </SelectContent>
+                </Select>
               </label>
             ) : null}
-            <button
-              type="button"
-              onClick={() => onDelete(item.id)}
-              className="w-full rounded-lg border border-red-400/40 bg-red-500/10 px-3 py-2 text-sm text-red-200 transition hover:bg-red-500/20"
-            >
+            <Button type="button" variant="destructive" onClick={() => onDelete(item.id)}>
               Eliminar
-            </button>
+            </Button>
           </div>
         ) : null}
-      </div>
-    </article>
+      </CardContent>
+    </Card>
   );
 }
 

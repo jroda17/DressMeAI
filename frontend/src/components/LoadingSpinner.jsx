@@ -1,8 +1,10 @@
+import { Spinner } from "@/components/ui/spinner";
+
 function LoadingSpinner({ text }) {
   return (
-    <div className="flex min-h-[180px] flex-col items-center justify-center gap-3 text-center">
-      <div className="h-10 w-10 animate-spin rounded-full border-2 border-gray-700 border-t-white" />
-      <p className="text-sm text-gray-300">{text}</p>
+    <div className="flex min-h-[180px] flex-col items-center justify-center gap-3 rounded-xl border bg-card/70 text-center">
+      <Spinner className="size-8 text-primary" />
+      <p className="text-sm text-muted-foreground">{text}</p>
     </div>
   );
 }

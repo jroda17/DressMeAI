@@ -1,5 +1,10 @@
 import { useEffect, useMemo, useState } from "react";
 import { updateStyleProfile } from "../api";
+import { Alert, AlertDescription } from "@/components/ui/alert";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Label } from "@/components/ui/label";
+import { Textarea } from "@/components/ui/textarea";
 
 const STYLE_OPTIONS = [
   "casual",
@@ -37,13 +42,13 @@ function CheckboxGroup({ options, selected, onToggle }) {
       {options.map((option) => (
         <label
           key={option}
-          className="flex cursor-pointer items-center gap-2 rounded-lg border border-white/10 bg-[#111111] px-3 py-2 text-sm text-gray-300 transition hover:border-white/25"
+          className="flex cursor-pointer items-center gap-2 rounded-lg border bg-background/60 px-3 py-2 text-sm text-muted-foreground transition hover:border-primary/40 hover:text-foreground"
         >
           <input
             type="checkbox"
             checked={selected.includes(option)}
             onChange={() => onToggle(option)}
-            className="h-4 w-4 accent-white"
+            className="size-4 accent-violet-500"
           />
           <span className="capitalize">{option}</span>
         </label>
@@ -98,89 +103,97 @@ function StylePage({ styleProfile, onProfileUpdated }) {
   };
 
   return (
-    <section className="space-y-6">
+    <section className="flex flex-col gap-6">
       <header>
-        <h2 className="text-lg font-semibold text-white">Mi Estilo</h2>
-        <p className="text-sm text-gray-400">
+        <h2 className="text-2xl">Mi Estilo</h2>
+        <p className="text-sm text-muted-foreground">
           Configurá tus preferencias para obtener recomendaciones cada vez más precisas.
         </p>
       </header>
 
-      <form onSubmit={handleSave} className="space-y-4 rounded-xl bg-[#181818] p-4">
-        <div>
-          <p className="text-sm text-gray-300">Estilos preferidos</p>
-          <CheckboxGroup
-            options={STYLE_OPTIONS}
-            selected={form.liked_styles || []}
-            onToggle={(value) => toggleInArray("liked_styles", value)}
-          />
-        </div>
+      <Card className="bg-card/80">
+        <CardHeader>
+          <CardTitle className="text-lg">Preferencias de estilo</CardTitle>
+          <CardDescription>Tu perfil alimenta el motor de recomendaciones.</CardDescription>
+        </CardHeader>
+        <CardContent>
+          <form onSubmit={handleSave} className="flex flex-col gap-4">
+            <div>
+              <p className="text-sm text-muted-foreground">Estilos preferidos</p>
+              <CheckboxGroup
+                options={STYLE_OPTIONS}
+                selected={form.liked_styles || []}
+                onToggle={(value) => toggleInArray("liked_styles", value)}
+              />
+            </div>
 
-        <div>
-          <p className="text-sm text-gray-300">Estilos que evitás</p>
-          <CheckboxGroup
-            options={STYLE_OPTIONS}
-            selected={form.disliked_styles || []}
-            onToggle={(value) => toggleInArray("disliked_styles", value)}
-          />
-        </div>
+            <div>
+              <p className="text-sm text-muted-foreground">Estilos que evitás</p>
+              <CheckboxGroup
+                options={STYLE_OPTIONS}
+                selected={form.disliked_styles || []}
+                onToggle={(value) => toggleInArray("disliked_styles", value)}
+              />
+            </div>
 
-        <div>
-          <p className="text-sm text-gray-300">Colores favoritos</p>
-          <CheckboxGroup
-            options={COLOR_OPTIONS}
-            selected={form.preferred_colors || []}
-            onToggle={(value) => toggleInArray("preferred_colors", value)}
-          />
-        </div>
+            <div>
+              <p className="text-sm text-muted-foreground">Colores favoritos</p>
+              <CheckboxGroup
+                options={COLOR_OPTIONS}
+                selected={form.preferred_colors || []}
+                onToggle={(value) => toggleInArray("preferred_colors", value)}
+              />
+            </div>
 
-        <div>
-          <p className="text-sm text-gray-300">Ocasiones frecuentes</p>
-          <CheckboxGroup
-            options={OCCASION_OPTIONS}
-            selected={form.preferred_occasions || []}
-            onToggle={(value) => toggleInArray("preferred_occasions", value)}
-          />
-        </div>
+            <div>
+              <p className="text-sm text-muted-foreground">Ocasiones frecuentes</p>
+              <CheckboxGroup
+                options={OCCASION_OPTIONS}
+                selected={form.preferred_occasions || []}
+                onToggle={(value) => toggleInArray("preferred_occasions", value)}
+              />
+            </div>
 
-        <label className="block">
-          <span className="text-sm text-gray-300">Notas</span>
-          <textarea
-            value={form.notes || ""}
-            onChange={(event) =>
-              setForm((prev) => ({ ...prev, notes: event.target.value }))
-            }
-            placeholder="Me gusta mezclar... / Evito..."
-            className="mt-1 min-h-24 w-full rounded-lg border border-white/15 bg-[#101010] px-3 py-2 text-sm text-white outline-none transition focus:border-white/40"
-          />
-        </label>
+            <div className="flex flex-col gap-1.5">
+              <Label htmlFor="notes">Notas</Label>
+              <Textarea
+                id="notes"
+                value={form.notes || ""}
+                onChange={(event) =>
+                  setForm((prev) => ({ ...prev, notes: event.target.value }))
+                }
+                placeholder="Me gusta mezclar... / Evito..."
+              />
+            </div>
 
-        <button
-          type="submit"
-          disabled={isSaving}
-          className="rounded-lg bg-white px-4 py-2 text-sm font-medium text-black transition hover:bg-gray-200 disabled:cursor-not-allowed disabled:opacity-60"
-        >
-          Guardar perfil
-        </button>
-      </form>
+            <Button type="submit" disabled={isSaving} className="w-fit">
+              Guardar perfil
+            </Button>
+          </form>
+        </CardContent>
+      </Card>
 
       {message ? (
-        <p className="rounded-lg border border-green-500/30 bg-green-500/10 px-4 py-3 text-sm text-green-200">
-          {message}
-        </p>
+        <Alert>
+          <AlertDescription>{message}</AlertDescription>
+        </Alert>
       ) : null}
       {error ? (
-        <p className="rounded-lg border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-200">
-          {error}
-        </p>
+        <Alert variant="destructive">
+          <AlertDescription>{error}</AlertDescription>
+        </Alert>
       ) : null}
 
-      <div className="rounded-xl border border-white/10 bg-[#151515] p-4">
-        <h3 className="mb-2 text-sm font-semibold text-white">Perfil actual guardado</h3>
-        <pre className="overflow-auto rounded-lg bg-[#101010] p-3 text-xs text-gray-300">
+      <Card className="bg-card/80">
+        <CardHeader>
+          <CardTitle className="text-base">Perfil actual guardado</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <pre className="overflow-auto rounded-lg border bg-background p-3 text-xs text-muted-foreground">
           {JSON.stringify(profilePreview, null, 2)}
-        </pre>
-      </div>
+          </pre>
+        </CardContent>
+      </Card>
     </section>
   );
 }

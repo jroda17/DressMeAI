@@ -4,7 +4,7 @@ Web app full-stack para gestionar tu closet y generar outfits con IA local.
 
 ## Stack
 
-- Frontend: React + Vite + TailwindCSS
+- Frontend: React + Vite + TailwindCSS + shadcn/ui
 - Backend: FastAPI (Python)
 - IA local: Ollama (`llama3.2-vision:11b` y `llama3.2`)
 - Base de datos: SQLite + SQLAlchemy
